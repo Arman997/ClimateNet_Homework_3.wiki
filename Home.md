@@ -10,10 +10,12 @@ Download the Nginx `sudo apt-get install nginx`
 
 ```
 server {
-    listen 80;
     server_name myapp.com;
+    listen 80;
+    listen [::]:80 default_server;
 
     location / {
+        include proxy_params;
         proxy_pass http://127.0.0.1:5000;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
