@@ -1,6 +1,6 @@
 Welcome to the ClimateNet_Homework_3-4 wiki!
 
-# Setup nginx and gunicorn
+# Setup nginx 
 
 Download the Nginx `sudo apt-get install nginx`
 
@@ -26,7 +26,7 @@ server {
 3. Enable the Nginx server block configuration `sudo ln -s /etc/nginx/sites-available/file_name /etc/nginx/sites-enabled/`
 4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart` 
 
-# Gunicorn
+# Setup Gunicorn
 5. Firts you need to install gunicorn `pip3 install gunicorn`
 6. Testing Gunicorn :  ```gunicorn --bind 0.0.0.0:5000 app:app```
 7. Visit (http://127.0.0.1:5000) or (your IP) you should see: YourSite in your browser.
