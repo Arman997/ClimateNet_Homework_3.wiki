@@ -28,6 +28,7 @@ server {
 5. Commands with `systemctl` for working with services:
 > `systemctl start <service>` — starts the specified service. 
 > `systemctl stop <service>` — stops the specified service.
+
 > `systemctl restart <service>` — restarts the service.  
 > `systemctl status <service>` — Displays the current service status.
 > `systemctl enable <service>` — Enables automatic service startup at system startup.
