@@ -138,7 +138,7 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
 # 🔹 What else can be added?<br/>
 
-✅ 1. HTTPS (SSL) for security<br/>
+### ✅ 1. HTTPS (SSL) for security<br/>
 
 - If you use **Let’s Encrypt**, add certificates:
 
