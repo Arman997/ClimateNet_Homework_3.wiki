@@ -81,5 +81,17 @@ server {
         include proxy_params;
 }
 ```
+- You don't have to specify this parameter and set it manually.
 
+📌 What can be improved?<br/>
 
+- If your backend works with WebSocket (for example, chat or real-time updates), you can add:
+
+```
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "Upgrade";
+```
+- This will allow WebSocket connections to work.
+
+👉 What does it do? <br/>
+- All requests coming to `mywebsite.com` are redirected to a local backend server running on `127.0.0.1:5000`.
