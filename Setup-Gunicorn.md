@@ -65,3 +65,11 @@ Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
 ```
 
 - `Environment` — Defines the `PATH` environment variable, specifying the path to the Python virtual environment where Gunicorn and dependencies are installed.
+
+```
+ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
+```
+
+- `ExecStart` - Specifies the command that will be run when the service starts:
+- `gunicorn` — **WSGI(Web Server Gateway Interface)** server that will process requests.
+- `--workers 4` — Number of Gunicorn worker processes (4 worker processes)
