@@ -160,3 +160,14 @@ server {
 🔹 What will it give?<br/>
 - Protects user data (logins, passwords, payments).
 - Improves SEO (Google loves HTTPS).
+
+✅ 2. Caching static files<br/>
+- If you have static files (images, styles, JS), you can set up caching:
+
+```
+location /static/ {
+    root /var/www/mywebsite;  # Path to files
+    expires 30d;  # The browser caches files for 30 days
+    add_header Cache-Control "public, max-age=2592000";
+}
+```
