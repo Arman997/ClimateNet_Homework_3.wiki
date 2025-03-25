@@ -59,3 +59,4 @@ server_name ArmaniMot.com www.ArmaniMot.com;
 
 👉 What does it do?<br/>
 - `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
+- `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
