@@ -33,4 +33,11 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 WantedBy = multi-user.target
 ```
 
-🔍 **Parsing configuration file lines**
+🔍 **Parsing configuration file lines**<br/>
+
+Part One: [Unit]<br/>
+
+```
+Description = My_Application
+After = network.target
+```
