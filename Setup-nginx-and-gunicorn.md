@@ -26,14 +26,13 @@ server {
 3. Enable the Nginx server block configuration `sudo ln -s /etc/nginx/sites-available/file_name /etc/nginx/sites-enabled/`
 4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart`
 5. Commands with `systemctl` for working with services:
-> `systemctl start <service>` — starts the specified service. 
-> `systemctl stop <service>` — stops the specified service.
-
-> `systemctl restart <service>` — restarts the service.  
-> `systemctl status <service>` — Displays the current service status.
-> `systemctl enable <service>` — Enables automatic service startup at system startup.
-> `systemctl disable <service>` — Disables autostart of the service.
-> `systemctl is-enabled <service>` — checks if the service autostart is enabled.
+> `systemctl start <service>` — starts the specified service.<br/> 
+> `systemctl stop <service>` — stops the specified service.<br/>
+> `systemctl restart <service>` — restarts the service.<br/>
+> `systemctl status <service>` — Displays the current service status.<br/>
+> `systemctl enable <service>` — Enables automatic service startup at system startup.<br/>
+> `systemctl disable <service>` — Disables autostart of the service.<br/>
+> `systemctl is-enabled <service>` — checks if the service autostart is enabled.<br/>
 
 
 # Setup Gunicorn
