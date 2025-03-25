@@ -1,1 +1,1 @@
-# Welcome to the ClimateNet_Homework_3 wiki!
+Welcome to the ClimateNet_Homework_3 wiki!
