@@ -73,3 +73,10 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 - `ExecStart` - Specifies the command that will be run when the service starts:
 - `gunicorn` — **WSGI(Web Server Gateway Interface)** server that will process requests.
 - `--workers 4` — Number of Gunicorn worker processes (4 worker processes)
+- `--bind 0.0.0.0:5000` — Binds the server to all IP addresses on port `5000`.
+- `app:app` — Means that Gunicorn will look for the `app` object in the `app.py` file (i.e. `app.py` contains `app = Flask(__name__)`).
+
+
+
+
+
