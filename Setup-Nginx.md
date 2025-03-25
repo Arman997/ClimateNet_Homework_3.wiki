@@ -121,3 +121,9 @@ location / {
 👉 What does it do?<br/>
 
 - `proxy_set_header Host $host;` → Passes the `Host` header so that the backend knows which domain the request came to.
+- `proxy_set_header X-Real-IP $remote_addr;` → Passes the user's real IP (otherwise the backend only sees `127.0.0.1`).
+
+```
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+```
