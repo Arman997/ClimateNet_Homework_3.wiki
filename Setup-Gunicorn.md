@@ -15,3 +15,20 @@ timeout = 120
 
 
 ## how to create a Gunicorn config file and how to make it start automatically when the server turns on
+
+```
+Description = My_Application
+After = network.target
+
+[Service]
+
+User =ubuntu
+Group =ubuntu
+WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
+Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
+ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind  0.0.0.0:5000  app:app
+
+[Install]
+
+WantedBy = multi-user.target
+```
