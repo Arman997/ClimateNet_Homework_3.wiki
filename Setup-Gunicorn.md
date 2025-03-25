@@ -16,7 +16,7 @@ timeout = 120
 
 ## how to create a Gunicorn config file and how to make it start automatically when the server turns on
 
-```
+```ini
 Description = My_Application
 After = network.target
 
