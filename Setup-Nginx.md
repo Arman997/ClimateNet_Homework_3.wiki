@@ -52,14 +52,14 @@ server
 server_name mywebsite.com www.myWebsite.com;
 ```
 
+👉 What does it do?<br/>
+- `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
+- `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
+
 ```
     listen 80;
     listen [::]:80 default_server;
 ```
-
-👉 What does it do?<br/>
-- `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
-- `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
 
 📌 What can be improved?<br/>
 - Add automatic redirect to HTTPS to protect your site:
@@ -71,4 +71,6 @@ server {
 }
 
 ```
+
+
 
