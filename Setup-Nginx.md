@@ -35,7 +35,7 @@ server {
 - `systemctl is-enabled <service>` — checks if the service autostart is enabled.<br/>
 
 
-# `.conf` file meaning
+# 🔹`.conf` file meaning
 
 👉 What does it do?<br/>
 - Specifies the server domain name (mywebsite.com)
@@ -157,7 +157,7 @@ server {
 
 ```
 
-🔹 What will it give?<br/>
+**🔹 What will it give?**<br/>
 - Protects user data (logins, passwords, payments).
 - Improves SEO (Google loves HTTPS).
 
@@ -169,5 +169,33 @@ location /static/ {
     root /var/www/mywebsite;  # Path to files
     expires 30d;  # The browser caches files for 30 days
     add_header Cache-Control "public, max-age=2592000";
+}
+```
+✅ 3. Gzip compression for fast loading<br/>
+
+- Add:
+
+```
+gzip on;
+gzip_types text/plain text/css application/json application/javascript;
+gzip_min_length 1000;
+```
+
+**🔹 What will this give?**
+- Reduce the size of downloaded files.
+- Speed ​​up page loading.
+
+✅ 4. Rate Limit<br/>
+
+- If you want to protect yourself from DDoS attacks, add a request limit:
+
+```
+limit_req_zone $binary_remote_addr zone=limit:10m rate=5r/s;
+
+server {
+    location / {
+        limit_req zone=limit burst=10;
+        proxy_pass http://127.0.0.1:5000;
+    }
 }
 ```
