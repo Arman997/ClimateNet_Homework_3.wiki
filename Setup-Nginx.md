@@ -208,3 +208,15 @@ server {
 **🔹 What will this give?**
 - Will limit the number of requests to 5 requests per second.
 - Will protect the server from bots and overload.
+
+**👉 Result**<br/>
+As a result, our configuration is working, but there is always room for improvement.
+
+| Feature                     | Benefit                               |
+|-----------------------------|--------------------------------------|
+| 🔒 **HTTPS (SSL)**          | Protects the site, improves SEO     |
+| 🚀 **Static file caching**   | Speeds up loading                    |
+| 📉 **Gzip compression**      | Reduces traffic usage                |
+| 🛡 **Request limiting**      | Protects against bots                |
+| ⚖ **Load balancing**        | Supports multiple servers            |
+
