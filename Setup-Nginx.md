@@ -41,7 +41,7 @@ server {
 - Specifies the server domain name (mywebsite.com)
 
 ```
-server 
+server{ 
     server_name mywebsite.com;
 }
 ```
@@ -79,6 +79,7 @@ server {
 ```
     location / {
         include proxy_params;
+}
 ```
 
 
