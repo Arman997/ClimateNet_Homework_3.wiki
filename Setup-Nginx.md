@@ -8,7 +8,7 @@ Download the Nginx `sudo apt-get install nginx`
 
 2. Past the code
 
-```
+```nginx
 server {
     server_name myapp.com;
     listen 80;
@@ -40,7 +40,7 @@ server {
 👉 What does it do?<br/>
 - Specifies the server domain name (mywebsite.com)
 
-```
+```nginx
 server{ 
   server_name mywebsite.com;
 
@@ -49,7 +49,7 @@ server{
 👉 What does it do?<br/>
 - Tells Nginx that this config should serve the mywebsite.com website.<br/>
 - If you want to support multiple domains (eg with www), you can add:<br/>
-```
+```nginx
 server_name mywebsite.com www.myWebsite.com;
 ```
 
@@ -57,14 +57,14 @@ server_name mywebsite.com www.myWebsite.com;
 - `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
 - `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
 
-```
+```nginx
 listen 80;
 listen [::]:80 default_server;
 ```
 
 📌 What can be improved?<br/>
 - Add automatic redirect to HTTPS to protect your site:
-```
+```nginx
 server {
     listen 80;
     server_name mywebsite.com www.myWebsite.com;
@@ -76,7 +76,7 @@ server {
 👉 What does it do?<br/>
 - `include proxy_params;` → Includes standard parameters for proxying (e.g. headers, logging).
 
-```
+```nginx
 location / {
   include proxy_params;
 }
@@ -87,7 +87,7 @@ location / {
 
 - If your backend works with WebSocket (for example, chat or real-time updates), you can add:
 
-```
+```nginx
 proxy_set_header Upgrade $http_upgrade;
 proxy_set_header Connection "Upgrade";
 ```
@@ -96,7 +96,7 @@ proxy_set_header Connection "Upgrade";
 👉 What does it do? <br/>
 - All requests coming to `mywebsite.com` are redirected to a local backend server running on `127.0.0.1:5000`.
 
-```
+```nginx
 proxy_pass http://127.0.0.1:5000;
 ```
 
@@ -106,7 +106,7 @@ proxy_pass http://127.0.0.1:5000;
 
 - If you have multiple backend servers, you can set up load balancing:
 
-```
+```nginx
 upstream backend {
   server 127.0.0.1:5000;
   server 127.0.0.1:5001;
@@ -123,7 +123,7 @@ location / {
 - `proxy_set_header Host $host;` → Passes the `Host` header so that the backend knows which domain the request came to.
 - `proxy_set_header X-Real-IP $remote_addr;` → Passes the user's real IP (otherwise the backend only sees `127.0.0.1`).
 
-```
+```nginx
 proxy_set_header Host $host;
 proxy_set_header X-Real-IP $remote_addr;
 ```
@@ -131,7 +131,7 @@ proxy_set_header X-Real-IP $remote_addr;
 📌 What can be improved?<br/>
 - If you use Cloudflare or another CDN, add:
 
-```
+```nginx
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 ```
 - This will help the backend get the **original IP** of the users, and not the **Cloudflare IP**.
@@ -142,7 +142,7 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
 - If you use **Let’s Encrypt**, add certificates:
 
-```
+```nginx
 server {
     listen 443 ssl;
     server_name mywebsite.com www.myWebsite.com;
@@ -164,7 +164,7 @@ server {
 ### ✅ 2. Caching static files<br/>
 - If you have static files (images, styles, JS), you can set up caching:
 
-```
+```nginx
 location /static/ {
     root /var/www/mywebsite;  # Path to files
     expires 30d;  # The browser caches files for 30 days
@@ -180,7 +180,7 @@ location /static/ {
 
 - Add:
 
-```
+```nginx
 gzip on;
 gzip_types text/plain text/css application/json application/javascript;
 gzip_min_length 1000;
@@ -194,7 +194,7 @@ gzip_min_length 1000;
 
 - If you want to protect yourself from DDoS attacks, add a request limit:
 
-```
+```nginx
 limit_req_zone $binary_remote_addr zone=limit:10m rate=5r/s;
 
 server {
