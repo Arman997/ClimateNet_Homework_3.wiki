@@ -42,7 +42,7 @@ Description = My_Application
 After = network.target
 ```
 - `Description` — Description of the service (purely informational line).
-- `After=network.target` — Says that this service should start after the network is loaded. This is important because Gunicorn listens to a specific port (5000), and without the network it will not work.
+- `After=network.target` — Says that this service should start after the network is loaded. This is important because Gunicorn listens to a specific port (`5000`), and without the network it will not work.
 
 **Part 2: [Service] (main service parameters)**<br/>
 
@@ -54,3 +54,14 @@ Group = ubuntu
 - `User = ubuntu` — Determines which user the service will be launched from (in this case, from `ubuntu`).
 - `Group = ubuntu` - Specifies the group on behalf of which the service will run
 
+```
+WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
+```
+
+- `WorkingDirectory` — Specifies the working directory where your application code is located.
+
+```
+Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
+```
+
+- `Environment` — Defines the `PATH` environment variable, specifying the path to the Python virtual environment where Gunicorn and dependencies are installed.
