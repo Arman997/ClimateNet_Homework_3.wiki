@@ -87,4 +87,9 @@ WantedBy = multi-user.target
 ## 🔧 What can be improved and added?
 
 **👉 1. Automatically restart the service when it crashes**<br>
+- Add the following lines to `[Service]` to make Gunicorn restart on failure:
+```
+Restart = always
+RestartSec = 3
+```
 
