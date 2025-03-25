@@ -88,8 +88,25 @@ WantedBy = multi-user.target
 
 **👉 1. Automatically restart the service when it crashes**<br>
 - Add the following lines to `[Service]` to make Gunicorn restart on failure:
+
 ```
 Restart = always
 RestartSec = 3
 ```
+
+**👉 2. Logging Gunicorn errors and output to files**<br/>
+- You can redirect logs to a file:
+
+```
+StandardOutput = append:/var/log/gunicorn.log
+StandardError = append:/var/log/gunicorn-error.log
+```
+
+**👉 3. Limiting resource usage (overload protection)**<br/>
+
+```
+LimitNOFILE=4096  
+```
+- Limit on the number of open files
+
 
