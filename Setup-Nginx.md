@@ -52,4 +52,8 @@ server
 server_name ArmaniMot.com www.ArmaniMot.com;
 ```
 
+```
+    listen 80;
+    listen [::]:80 default_server;
+```
 
