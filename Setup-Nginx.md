@@ -37,7 +37,8 @@ server {
 
 # `.conf` file meaning
 
-1. Specifies the server domain name (mywebsite.com)
+👉 What does it do?<br/>
+- Specifies the server domain name (mywebsite.com)
 
 ```
 server 
@@ -72,5 +73,7 @@ server {
 
 ```
 
+👉 What does it do?<br/>
+- `include proxy_params;` → Includes standard parameters for proxying (e.g. headers, logging).
 
 
