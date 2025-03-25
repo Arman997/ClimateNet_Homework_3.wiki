@@ -102,3 +102,18 @@ proxy_pass http://127.0.0.1:5000;
 
 - This is a typical case for applications on **Flask**, **Django**, **Express.js**, **FastAPI**, etc.
 
+📌 What can be improved?<br/>
+
+- If you have multiple backend servers, you can set up load balancing:
+
+```
+upstream backend {
+  server 127.0.0.1:5000;
+  server 127.0.0.1:5001;
+  }
+
+location / {
+  proxy_pass http://backend;
+  }
+```
+- This will distribute requests between two servers on ports `5000` and `5001`.
