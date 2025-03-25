@@ -136,3 +136,23 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 ```
 - This will help the backend get the **original IP** of the users, and not the **Cloudflare IP**.
 
+# 🔹 What else can be added?<br/>
+
+✅ 1. HTTPS (SSL) for security<br/>
+
+- If you use **Let’s Encrypt**, add certificates:
+
+```
+server {
+    listen 443 ssl;
+    server_name ArmaniMot.com www.ArmaniMot.com;
+
+    ssl_certificate /etc/letsencrypt/live/ArmaniMot.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ArmaniMot.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+    }
+}
+
+```
