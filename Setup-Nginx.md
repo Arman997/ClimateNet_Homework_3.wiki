@@ -37,19 +37,19 @@ server {
 
 # `.conf` file meaning
 
-1. Specifies the server domain name (ArmaniMot.com)
+1. Specifies the server domain name (mywebsite.com)
 
 ```
 server 
-    server_name ArmaniMot.com;
+    server_name mywebsite.com;
 }
 ```
 
 👉 What does it do?<br/>
-- Tells Nginx that this config should serve the ArmaniMot.com website.<br/>
+- Tells Nginx that this config should serve the mywebsite.com website.<br/>
 - If you want to support multiple domains (eg with www), you can add:<br/>
 ```
-server_name ArmaniMot.com www.ArmaniMot.com;
+server_name mywebsite.com www.myWebsite.com;
 ```
 
 ```
@@ -60,3 +60,15 @@ server_name ArmaniMot.com www.ArmaniMot.com;
 👉 What does it do?<br/>
 - `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
 - `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
+
+📌 What can be improved?
+-Add automatic redirect to HTTPS to protect your site:
+```
+server {
+    listen 80;
+    server_name mywebsite.com www.myWebsite.com;
+    return 301 https://$host$request_uri;  #Redirects HTTP -> HTTPS
+}
+
+```
+
