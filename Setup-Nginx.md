@@ -76,4 +76,9 @@ server {
 👉 What does it do?<br/>
 - `include proxy_params;` → Includes standard parameters for proxying (e.g. headers, logging).
 
+```
+    location / {
+        include proxy_params;
+```
+
 
