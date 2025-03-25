@@ -76,6 +76,12 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 - `--bind 0.0.0.0:5000` — Binds the server to all IP addresses on port `5000`.
 - `app:app` — Means that Gunicorn will look for the `app` object in the `app.py` file (i.e. `app.py` contains `app = Flask(__name__)`).
 
+**Part 3: [Install]**
+
+```
+WantedBy = multi-user.target
+```
+`WantedBy = multi-user.target` - Tells the system to start this service at boot (autostart in multi-user mode).
 
 
 
