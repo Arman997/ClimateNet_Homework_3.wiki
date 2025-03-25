@@ -10,5 +10,5 @@ workers = 4
 timeout = 120
 ```
 
-##Other commands that can help you
+## Other commands that can help you<br/>
 `ps -ax | grep gunicorn`  Kill Process `kill $(lsof -t -i:5000)`
