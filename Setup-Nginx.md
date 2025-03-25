@@ -61,7 +61,7 @@ server_name mywebsite.com www.myWebsite.com;
 - `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
 - `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
 
-📌 What can be improved?
+📌 What can be improved?<br/>
 -Add automatic redirect to HTTPS to protect your site:
 ```
 server {
