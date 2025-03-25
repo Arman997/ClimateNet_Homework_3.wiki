@@ -12,3 +12,6 @@ timeout = 120
 
 ## Other commands that can help you<br/>
 `ps -ax | grep gunicorn`  Kill Process `kill $(lsof -t -i:5000)`
+
+
+## how to create a Gunicorn config file and how to make it start automatically when the server turns on
