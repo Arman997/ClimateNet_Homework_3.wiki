@@ -57,3 +57,5 @@ server_name ArmaniMot.com www.ArmaniMot.com;
     listen [::]:80 default_server;
 ```
 
+👉 What does it do?<br/>
+- `listen 80;` → Specifies that Nginx listens for HTTP requests on port `80`.
