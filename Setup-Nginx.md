@@ -43,7 +43,7 @@ server {
 ```
 server{ 
     server_name mywebsite.com;
-}
+
 ```
 
 👉 What does it do?<br/>
