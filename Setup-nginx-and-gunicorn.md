@@ -27,6 +27,13 @@ server {
 4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart`
 5. Commands with `systemctl` for working with services:
 > `systemctl start <service>` — starts the specified service. 
+> `systemctl stop <service>` — stops the specified service.
+> `systemctl restart <service>` — restarts the service.  
+> `systemctl status <service>` — Displays the current service status.
+> `systemctl enable <service>` — Enables automatic service startup at system startup.
+> `systemctl disable <service>` — Disables autostart of the service.
+> `systemctl is-enabled <service>` — checks if the service autostart is enabled.
+
 
 # Setup Gunicorn
 6. Firts you need to install gunicorn `pip3 install gunicorn`
