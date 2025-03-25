@@ -35,53 +35,7 @@ server {
 - `systemctl is-enabled <service>` — checks if the service autostart is enabled.<br/>
 
 
-# Setup Gunicorn
-6. Firts you need to install gunicorn `pip3 install gunicorn`
-7. Testing Gunicorn :  ```gunicorn --bind 0.0.0.0:5000 app:app```
-8. Visit (http://127.0.0.1:5000) or (your IP) you should see: YourSite in your browser.
-9. Now deactivate virtualenv by following command  ```deactivate```
 
-## Create a systemd Unit File : 
-10. type this command in your terminal ```sudo vim /etc/systemd/system/app.service```
-
-```
-#  specifies metadata and dependencies
-
-Description = My_Application
-After = network.target
-
-# Tells the init system to only start this after the networking target has been reached
-
-# We will give our regular user account ownership of the process since it owns all of the relevant files
-
-[Service]
-
-# Service specify the user and group under which our process will run.
-User =ubuntu
-
-# give group ownership to the www-data group so that Nginx can communicate easily with the Gunicorn processes.
-Group =ubuntu
-
-# We'll then map out the working directory and set the PATH environmental variable so that the init system knows where our the executables for the process are located (within our virtual environment).
-
-WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
-Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
-
-# We'll then specify the commanded to start the service
-ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 3 --bind  0.0.0.0:5000  app:app
-
-# This will tell systemd what to link this service to if we enable it to start at boot. We want this service to start when the regular multi-user system is up and running:
-
-[Install]
-WantedBy = multi-user.target
-
-```
-11. We can now start the Gunicorn service we created and enable it so that it starts at boot: 
-
-```
-sudo systemctl start app
-sudo systemctl enable app
-```
 
 
 
