@@ -41,3 +41,4 @@ Part One: [Unit]<br/>
 Description = My_Application
 After = network.target
 ```
+- `Description` — Description of the service (purely informational line).
