@@ -35,7 +35,7 @@ server {
 - `systemctl is-enabled <service>` — checks if the service autostart is enabled.<br/>
 
 
-
+# `conf` file meaning
 
 
 
