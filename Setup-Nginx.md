@@ -40,7 +40,7 @@ server {
 1. Specifies the server domain name (ArmaniMot.com)
 
 `
-server {
+server {<br/>
     server_name ArmaniMot.com;
 `<br/>
 👉 What does it do?<br/>
