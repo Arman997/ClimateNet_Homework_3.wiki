@@ -51,5 +51,6 @@ User = ubuntu
 Group = ubuntu
 ```
 
-
+- `User = ubuntu` — Determines which user the service will be launched from (in this case, from `ubuntu`).
+- `Group = ubuntu` - Specifies the group on behalf of which the service will run
 
