@@ -37,7 +37,7 @@ WantedBy = multi-user.target
 
 **Part 1: [Unit]**<br/>
 
-```
+```ini
 Description = My_Application
 After = network.target
 ```
@@ -46,7 +46,7 @@ After = network.target
 
 **Part 2: [Service] (main service parameters)**<br/>
 
-```
+```ini
 User = ubuntu
 Group = ubuntu
 ```
@@ -54,19 +54,19 @@ Group = ubuntu
 - `User = ubuntu` — Determines which user the service will be launched from (in this case, from `ubuntu`).
 - `Group = ubuntu` - Specifies the group on behalf of which the service will run
 
-```
+```ini
 WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
 ```
 
 - `WorkingDirectory` — Specifies the working directory where your application code is located.
 
-```
+```ini
 Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
 ```
 
 - `Environment` — Defines the `PATH` environment variable, specifying the path to the Python virtual environment where Gunicorn and dependencies are installed.
 
-```
+```ini
 ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
 ```
 
@@ -78,7 +78,7 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 
 **Part 3: [Install]**
 
-```
+```ini
 WantedBy = multi-user.target
 ```
 `WantedBy = multi-user.target` - Tells the system to start this service at boot (autostart in multi-user mode).
@@ -89,7 +89,7 @@ WantedBy = multi-user.target
 **👉 1. Automatically restart the service when it crashes**<br>
 - Add the following lines to `[Service]` to make Gunicorn restart on failure:
 
-```
+```ini
 Restart = always
 RestartSec = 3
 ```
@@ -97,14 +97,14 @@ RestartSec = 3
 **👉 2. Logging Gunicorn errors and output to files**<br/>
 - You can redirect logs to a file:
 
-```
+```ini
 StandardOutput = append:/var/log/gunicorn.log
 StandardError = append:/var/log/gunicorn-error.log
 ```
 
 **👉 3. Limiting resource usage (overload protection)**<br/>
 
-```
+```ini
 LimitNOFILE=4096  
 ```
 - Limit on the number of open files
@@ -112,7 +112,7 @@ LimitNOFILE=4096
 **👉 4. Using sockets instead of ports (faster and safer)**
 - Instead of `--bind 0.0.0.0:5000`, you can use a Unix socket:
 
-```
+```ini
 ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind unix:/home/ubuntu/YOUR-FOLDER-NAME/gunicorn.sock app:app
 ```
 
@@ -137,7 +137,7 @@ server {
 
 ## ✅ Result: Improved config<br/>
 
-```
+```ini
 [Unit]
 Description = My_Application
 After = network.target
