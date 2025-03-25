@@ -42,7 +42,7 @@ server {
 
 ```
 server{ 
-    server_name mywebsite.com;
+  server_name mywebsite.com;
 
 ```
 
@@ -58,8 +58,8 @@ server_name mywebsite.com www.myWebsite.com;
 - `listen [::]:80 default_server;` → Supports IPv6 and makes this server the default (if domain is not found, this config is used).
 
 ```
-    listen 80;
-    listen [::]:80 default_server;
+listen 80;
+listen [::]:80 default_server;
 ```
 
 📌 What can be improved?<br/>
@@ -77,8 +77,8 @@ server {
 - `include proxy_params;` → Includes standard parameters for proxying (e.g. headers, logging).
 
 ```
-    location / {
-        include proxy_params;
+location / {
+  include proxy_params;
 }
 ```
 - You don't have to specify this parameter and set it manually.
@@ -88,8 +88,8 @@ server {
 - If your backend works with WebSocket (for example, chat or real-time updates), you can add:
 
 ```
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "Upgrade";
+proxy_set_header Upgrade $http_upgrade;
+proxy_set_header Connection "Upgrade";
 ```
 - This will allow WebSocket connections to work.
 
@@ -97,7 +97,7 @@ server {
 - All requests coming to `mywebsite.com` are redirected to a local backend server running on `127.0.0.1:5000`.
 
 ```
-        proxy_pass http://127.0.0.1:5000;
+proxy_pass http://127.0.0.1:5000;
 ```
 
 - This is a typical case for applications on **Flask**, **Django**, **Express.js**, **FastAPI**, etc.
