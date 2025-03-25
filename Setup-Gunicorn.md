@@ -132,3 +132,29 @@ server {
     }
 }
 ```
+
+- This will speed things up because Unix sockets are faster than TCP connections.
+
+## ✅ Result: Improved config<br/>
+
+```
+[Unit]
+Description = My_Application
+After = network.target
+
+[Service]
+User = ubuntu
+Group = ubuntu
+WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
+Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
+ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind unix:/home/ubuntu/YOUR-FOLDER-NAME/gunicorn.sock app:app
+
+Restart = always
+RestartSec = 3
+StandardOutput = append:/var/log/gunicorn.log
+StandardError = append:/var/log/gunicorn-error.log
+LimitNOFILE=4096
+
+[Install]
+WantedBy = multi-user.target
+```
