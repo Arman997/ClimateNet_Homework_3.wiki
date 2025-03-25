@@ -48,9 +48,8 @@ server
 👉 What does it do?<br/>
 - Tells Nginx that this config should serve the ArmaniMot.com website.<br/>
 - If you want to support multiple domains (eg with www), you can add:<br/>
-`
+```
 server_name ArmaniMot.com www.ArmaniMot.com;
-`<br/>
-
+```
 
 
