@@ -161,7 +161,7 @@ server {
 - Protects user data (logins, passwords, payments).
 - Improves SEO (Google loves HTTPS).
 
-✅ 2. Caching static files<br/>
+### ✅ 2. Caching static files<br/>
 - If you have static files (images, styles, JS), you can set up caching:
 
 ```
@@ -176,7 +176,7 @@ location /static/ {
 - It will speed up page loading.
 - It will reduce the load on the server.
 
-✅ 3. Gzip compression for fast loading<br/>
+### ✅ 3. Gzip compression for fast loading<br/>
 
 - Add:
 
@@ -190,7 +190,7 @@ gzip_min_length 1000;
 - Reduce the size of downloaded files.
 - Speed ​​up page loading.
 
-✅ 4. Rate Limit<br/>
+### ✅ 4. Rate Limit<br/>
 
 - If you want to protect yourself from DDoS attacks, add a request limit:
 
@@ -209,7 +209,7 @@ server {
 - Will limit the number of requests to 5 requests per second.
 - Will protect the server from bots and overload.
 
-**👉 Result**<br/>
+### 👉 Result<br/>
 As a result, our configuration is working, but there is always room for improvement.
 
 | Feature                     | Benefit                               |
