@@ -26,7 +26,7 @@ server {
 3. Enable the Nginx server block configuration `sudo ln -s /etc/nginx/sites-available/file_name /etc/nginx/sites-enabled/`
 4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart`
 5. Commands with `systemctl` for working with services:
-> `systemctl start <service>` — starts the specified service.<br/> 
+- `systemctl start <service>` — starts the specified service.<br/> 
 > `systemctl stop <service>` — stops the specified service.<br/>
 > `systemctl restart <service>` — restarts the service.<br/>
 > `systemctl status <service>` — Displays the current service status.<br/>
