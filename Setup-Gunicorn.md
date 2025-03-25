@@ -109,4 +109,26 @@ LimitNOFILE=4096
 ```
 - Limit on the number of open files
 
+**👉 4. Using sockets instead of ports (faster and safer)**
+- Instead of `--bind 0.0.0.0:5000`, you can use a Unix socket:
 
+```
+ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind unix:/home/ubuntu/YOUR-FOLDER-NAME/gunicorn.sock app:app
+```
+
+- Then in the Nginx configuration you need to add:
+
+```
+server {
+    server_name your-domain.com;
+    listen 80;
+    listen [::]:80 default_server;
+    
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/home/ubuntu/YOUR-FOLDER-NAME/gunicorn.sock;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
