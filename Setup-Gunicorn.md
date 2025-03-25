@@ -35,7 +35,7 @@ WantedBy = multi-user.target
 
 🔍 **Parsing configuration file lines**<br/>
 
-Part One: [Unit]<br/>
+**Part 1: [Unit]**<br/>
 
 ```
 Description = My_Application
@@ -43,3 +43,13 @@ After = network.target
 ```
 - `Description` — Description of the service (purely informational line).
 - `After=network.target` — Says that this service should start after the network is loaded. This is important because Gunicorn listens to a specific port (5000), and without the network it will not work.
+
+**Part 2: [Service] (main service parameters)**<br/>
+
+```
+User = ubuntu
+Group = ubuntu
+```
+
+
+
