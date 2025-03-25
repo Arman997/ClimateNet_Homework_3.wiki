@@ -118,7 +118,7 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 
 - Then in the Nginx configuration you need to add:
 
-```
+```nginx
 server {
     server_name your-domain.com;
     listen 80;
