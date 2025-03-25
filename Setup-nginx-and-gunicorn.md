@@ -25,7 +25,8 @@ server {
 
 3. Enable the Nginx server block configuration `sudo ln -s /etc/nginx/sites-available/file_name /etc/nginx/sites-enabled/`
 4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart`
-5. Commands with `systemctl` for working with services: 
+5. Commands with `systemctl` for working with services:
+> `systemctl start <service>` — starts the specified service. 
 
 # Setup Gunicorn
 6. Firts you need to install gunicorn `pip3 install gunicorn`
