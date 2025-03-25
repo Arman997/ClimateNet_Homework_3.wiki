@@ -40,10 +40,11 @@ server {
 1. Specifies the server domain name (ArmaniMot.com)
 
 ```
-server {<br/>
+server 
     server_name ArmaniMot.com;
 }
-```<br/>
+```
+
 👉 What does it do?<br/>
 - Tells Nginx that this config should serve the ArmaniMot.com website.<br/>
 - If you want to support multiple domains (eg with www), you can add:<br/>
