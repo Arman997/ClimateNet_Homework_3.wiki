@@ -117,3 +117,7 @@ location / {
   }
 ```
 - This will distribute requests between two servers on ports `5000` and `5001`.
+
+👉 What does it do?<br/>
+
+- `proxy_set_header Host $host;` → Passes the `Host` header so that the backend knows which domain the request came to.
