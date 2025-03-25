@@ -156,3 +156,7 @@ server {
 }
 
 ```
+
+🔹 What will it give?<br/>
+- Protects user data (logins, passwords, payments).
+- Improves SEO (Google loves HTTPS).
