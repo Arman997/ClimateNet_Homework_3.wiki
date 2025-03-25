@@ -171,6 +171,11 @@ location /static/ {
     add_header Cache-Control "public, max-age=2592000";
 }
 ```
+
+**🔹 What will this give?**
+- It will speed up page loading.
+- It will reduce the load on the server.
+
 ✅ 3. Gzip compression for fast loading<br/>
 
 - Add:
@@ -199,3 +204,7 @@ server {
     }
 }
 ```
+
+**🔹 What will this give?**
+- Will limit the number of requests to 5 requests per second.
+- Will protect the server from bots and overload.
