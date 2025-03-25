@@ -24,16 +24,17 @@ server {
 ```
 
 3. Enable the Nginx server block configuration `sudo ln -s /etc/nginx/sites-available/file_name /etc/nginx/sites-enabled/`
-4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart` 
+4. Test the Nginx configuration: `sudo nginx -t` and restart `sudo service nginx restart`
+5. Commands with `systemctl` for working with services: 
 
 # Setup Gunicorn
-5. Firts you need to install gunicorn `pip3 install gunicorn`
-6. Testing Gunicorn :  ```gunicorn --bind 0.0.0.0:5000 app:app```
-7. Visit (http://127.0.0.1:5000) or (your IP) you should see: YourSite in your browser.
-8. Now deactivate virtualenv by following command  ```deactivate```
+6. Firts you need to install gunicorn `pip3 install gunicorn`
+7. Testing Gunicorn :  ```gunicorn --bind 0.0.0.0:5000 app:app```
+8. Visit (http://127.0.0.1:5000) or (your IP) you should see: YourSite in your browser.
+9. Now deactivate virtualenv by following command  ```deactivate```
 
 ## Create a systemd Unit File : 
-9. type this command in your terminal ```sudo vim /etc/systemd/system/app.service```
+10. type this command in your terminal ```sudo vim /etc/systemd/system/app.service```
 
 ```
 #  specifies metadata and dependencies
@@ -67,7 +68,7 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 WantedBy = multi-user.target
 
 ```
-10. We can now start the Gunicorn service we created and enable it so that it starts at boot: 
+11. We can now start the Gunicorn service we created and enable it so that it starts at boot: 
 
 ```
 sudo systemctl start app
