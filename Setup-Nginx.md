@@ -67,7 +67,7 @@ server_name mywebsite.com www.myWebsite.com;
 server {
     listen 80;
     server_name mywebsite.com www.myWebsite.com;
-    return 301 https://$host$request_uri;  #Redirects HTTP -> HTTPS
+    return 301 https://$host$request_uri;  # Redirects HTTP -> HTTPS
 }
 
 ```
