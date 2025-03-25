@@ -158,3 +158,9 @@ LimitNOFILE=4096
 [Install]
 WantedBy = multi-user.target
 ```
+
+**📌 With this config:** <br/>
+
+- Gunicorn restarts when crashed.
+- Logs are written to files and not simply lost.
+- A Unix socket is used, which makes work faster and more secure.
