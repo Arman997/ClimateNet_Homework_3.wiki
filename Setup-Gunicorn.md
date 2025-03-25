@@ -42,3 +42,4 @@ Description = My_Application
 After = network.target
 ```
 - `Description` — Description of the service (purely informational line).
+- `After=network.target` — Says that this service should start after the network is loaded. This is important because Gunicorn listens to a specific port (5000), and without the network it will not work.
