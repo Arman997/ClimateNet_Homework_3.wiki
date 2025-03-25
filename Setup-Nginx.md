@@ -35,7 +35,20 @@ server {
 - `systemctl is-enabled <service>` — checks if the service autostart is enabled.<br/>
 
 
-# `conf` file meaning
+# `.conf` file meaning
+
+1. Specifies the server domain name (ArmaniMot.com)
+
+`
+server {
+    server_name ArmaniMot.com;
+`
+👉 What does it do?
+- Tells Nginx that this config should serve the ArmaniMot.com website.<br/>
+- If you want to support multiple domains (eg with www), you can add:
+`
+server_name ArmaniMot.com www.ArmaniMot.com;
+`
 
 
 
