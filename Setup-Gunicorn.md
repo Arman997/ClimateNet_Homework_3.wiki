@@ -1,25 +1,29 @@
 # Setup Gunicorn
 
-👉 1. Firts you need to install **gunicorn** `pip3 install gunicorn`<br/>
-👉 2. Inside the **nginx** config change file the line `proxy_pass http://127.0.0.1:5000;`<br/>
-👉 3. You need to add file inside you project directory **gunicorn_config.py** and add following code or just type in terminal `gunicorn app:app -w 4 -b 127.0.0.1:5000` if you add `--daemon` program start to work in background:<br/>
+1. Firts you need to install **gunicorn** `pip3 install gunicorn`<br/>
+2. Inside the **nginx** config change file the line `proxy_pass http://127.0.0.1:5000;`<br/>
+3. You need to add file inside you project directory **gunicorn_config.py** and add following code or just type in terminal `gunicorn app:app -w 4 -b 127.0.0.1:5000` if you add `--daemon` program start to work in background:<br/>
 
 ```sh
 bind = "0.0.0.0:8000" workers = 4 timeout = 120
 ```
 
-## Other commands that can help you<br/>
-`ps -ax | grep gunicorn`  Kill Process `kill $(lsof -t -i:5000)`
+## How to create a Gunicorn config file and how to make it start automatically when the server turns on
 
+1. To create a service file type this command 
 
-## how to create a Gunicorn config file and how to make it start automatically when the server turns on
+```sh
+sudo vim /etc/systemd/system/**your_file_name**.service
+```
+
+2. And then copy it into your service file
 
 ```ini
+[Unit]
 Description = My_Application
 After = network.target
 
 [Service]
-
 User =ubuntu
 Group =ubuntu
 WorkingDirectory = /home/ubuntu/YOUR-FOLDER-NAME
@@ -27,13 +31,12 @@ Environment = "PATH=/home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin"
 ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 4 --bind  0.0.0.0:5000  app:app
 
 [Install]
-
 WantedBy = multi-user.target
 ```
 
-🔍 **Parsing configuration file lines**<br/>
+## Parsing configuration file lines<br/>
 
-**Part 1: [Unit]**<br/>
+**Part 1: Unit**<br/>
 
 ```ini
 Description = My_Application
@@ -42,7 +45,7 @@ After = network.target
 - `Description` — Description of the service (purely informational line).
 - `After=network.target` — Says that this service should start after the network is loaded. This is important because Gunicorn listens to a specific port (`5000`), and without the network it will not work.
 
-**Part 2: [Service] (main service parameters)**<br/>
+**Part 2: Service**<br/>
 
 ```ini
 User = ubuntu
@@ -82,9 +85,9 @@ WantedBy = multi-user.target
 `WantedBy = multi-user.target` - Tells the system to start this service at boot (autostart in multi-user mode).
 
 
-## 🔧 What can be improved and added?
+## What can be improved and added?
 
-**👉 1. Automatically restart the service when it crashes**<br>
+**1. Automatically restart the service when it crashes**<br>
 - Add the following lines to `[Service]` to make Gunicorn restart on failure:
 
 ```ini
@@ -92,7 +95,7 @@ Restart = always
 RestartSec = 3
 ```
 
-**👉 2. Logging Gunicorn errors and output to files**<br/>
+**2. Logging Gunicorn errors and output to files**<br/>
 - You can redirect logs to a file:
 
 ```ini
@@ -100,14 +103,14 @@ StandardOutput = append:/var/log/gunicorn.log
 StandardError = append:/var/log/gunicorn-error.log
 ```
 
-**👉 3. Limiting resource usage (overload protection)**<br/>
+**3. Limiting resource usage (overload protection)**<br/>
 
 ```ini
 LimitNOFILE=4096  
 ```
 - Limit on the number of open files
 
-**👉 4. Using sockets instead of ports (faster and safer)**
+**4. Using sockets instead of ports (faster and safer)**
 - Instead of `--bind 0.0.0.0:5000`, you can use a Unix socket:
 
 ```ini
@@ -133,7 +136,7 @@ server {
 
 - This will speed things up because Unix sockets are faster than TCP connections.
 
-## ✅ Result: Improved config<br/>
+## Result: Improved config<br/>
 
 ```ini
 [Unit]
@@ -157,7 +160,10 @@ LimitNOFILE=4096
 WantedBy = multi-user.target
 ```
 
-**📌 With this config:** <br/>
+## Other commands that can help you<br/>
+`ps -ax | grep gunicorn`  Kill Process `kill $(lsof -t -i:5000)`
+
+## With this config: <br/>
 
 - Gunicorn restarts when crashed.
 - Logs are written to files and not simply lost.
