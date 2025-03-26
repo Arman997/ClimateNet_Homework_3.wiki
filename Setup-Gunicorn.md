@@ -7,8 +7,8 @@
 ```sh
 bind = "0.0.0.0:8000" workers = 4 timeout = 120
 ```
-
-## How to create a Gunicorn config file and how to make it start automatically when the server turns on
+> [!NOTE]
+> ## How to create a Gunicorn config file and how to make it start automatically when the server turns on
 
 1. To create a service file type this command 
 
@@ -34,7 +34,8 @@ ExecStart = /home/ubuntu/YOUR-FOLDER-NAME/YOUR_VENV_NAME/bin/gunicorn --workers 
 WantedBy = multi-user.target
 ```
 
-## Parsing configuration file lines<br/>
+> [!TIP]
+> ## Parsing configuration file lines<br/>
 
 **Part 1: Unit**<br/>
 
@@ -84,8 +85,8 @@ WantedBy = multi-user.target
 ```
 `WantedBy = multi-user.target` - Tells the system to start this service at boot (autostart in multi-user mode).
 
-
-## What can be improved and added?
+> [!WARNING]
+> ## What can be improved and added?
 
 **1. Automatically restart the service when it crashes**<br>
 - Add the following lines to `[Service]` to make Gunicorn restart on failure:
@@ -136,7 +137,8 @@ server {
 
 - This will speed things up because Unix sockets are faster than TCP connections.
 
-## Result: Improved config<br/>
+> [!IMPORTANT]
+>## Result: Improved config
 
 ```ini
 [Unit]
