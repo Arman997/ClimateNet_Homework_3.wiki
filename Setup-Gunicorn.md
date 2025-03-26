@@ -8,7 +8,7 @@
 bind = "0.0.0.0:8000" workers = 4 timeout = 120
 ```
 > [!NOTE]
-> ## How to create a Gunicorn config file and how to make it start automatically when the server turns on
+> ### How to create a Gunicorn config file and how to make it start automatically when the server turns on
 
 1. To create a service file type this command 
 
